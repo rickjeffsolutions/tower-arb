@@ -1,0 +1,98 @@
+# tower-arb .gitignore
+# started this at like 1am, adding stuff as i remember it
+# TODO: ask Priya if we should track the raw FCC data or not -- for now excluding
+
+# python garbage
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# venvs (i use like 4 different names apparently)
+venv/
+.venv/
+env/
+.env_local/
+tower_env/
+arb_env/
+
+# the actual secrets -- DO NOT COMMIT THESE
+# Fatima almost pushed the carrier_keys.json last week, hence this section
+*.env
+.env
+.env.*
+!.env.example
+secrets/
+carrier_keys.json
+auth_tokens/
+config_local.py
+api_credentials.yaml
+
+# carrier data dumps -- some of these CSVs are 2GB+, not tracking them
+# raw data lives on the NAS anyway (\\NAS01\towerarb\raw_feeds)
+data/raw/
+data/carrier_dumps/
+*.carrier.csv
+*.lease_extract.csv
+verizon_*.csv
+att_*.csv
+tmus_*.csv
+crown_*.csv
+ami_*.csv
+# 不要提交这些，好吗
+
+# SBA and Crown tower registry pulls
+sba_registry_*.json
+crown_registry_*.json
+tower_coords_full.json
+
+# compiled / build artifacts
+*.so
+*.dylib
+*.dll
+*.class
+*.o
+*.a
+dist/
+build/
+htmlcov/
+.coverage
+coverage.xml
+
+# IDE junk
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# ugh windows
+
+# jupyter
+.ipynb_checkpoints/
+*.ipynb
+# actually wait -- maybe track the analysis notebooks? CR-2291
+# нет, пока не трогай
+
+# logs from the scraper jobs
+logs/
+*.log
+scraper_output/
+run_*.txt
+
+# model outputs and intermediates -- these are big
+models/checkpoints/
+*.pkl
+*.joblib
+*.h5
+inference_cache/
+
+# local test fixtures with real lease data (DO NOT COMMIT -- #441)
+tests/fixtures/real/
+tests/carrier_samples/
